@@ -24,6 +24,22 @@
     "count": 64
   },
   {
+    "id": "d10_factory",
+    "name": "Roland D-10 Factory",
+    "filename": "D10_Factory.syx",
+    "author": "Roland D-10",
+    "description": "Banco de fábrica oficial Roland D-10 (64 timbres).",
+    "count": 64
+  },
+  {
+    "id": "d20_factory",
+    "name": "Roland D-20 Factory",
+    "filename": "D20_Factory.syx",
+    "author": "Roland D-20",
+    "description": "Banco de fábrica oficial Roland D-20 (64 timbres).",
+    "count": 64
+  },
+  {
     "id": "d10_bocb",
     "name": "D-10/110 Best of Christian Baum",
     "filename": "BOCB-D10.SYX",
@@ -40,11 +56,27 @@
     "count": 64
   },
   {
+    "id": "d10_netmix1",
+    "name": "D-10/110 Best of Netmix 1",
+    "filename": "d10ntmx1.SYX",
+    "author": "Netmix",
+    "description": "Selección Netmix Vol. 1 (64 timbres).",
+    "count": 64
+  },
+  {
+    "id": "d10_netmix2",
+    "name": "D-10/110 Best of Netmix 2",
+    "filename": "d10ntmx2.SYX",
+    "author": "Netmix",
+    "description": "Selección Netmix Vol. 2 (64 timbres).",
+    "count": 64
+  },
+  {
     "id": "d110_bank1",
     "name": "D-110 Expansion Bank 1",
     "filename": "Bank_1.syx",
     "author": "Roland / User",
-    "description": "Banco de expansión de 64 timbres LA32.",
+    "description": "Banco de expansión #1 (64 timbres LA32).",
     "count": 64
   },
   {
@@ -52,7 +84,95 @@
     "name": "D-110 Expansion Bank 2",
     "filename": "Bank_2.syx",
     "author": "Roland / User",
-    "description": "Banco de expansión de 64 timbres LA32.",
+    "description": "Banco de expansión #2 (64 timbres LA32).",
     "count": 64
+  },
+  {
+    "id": "d110_bank3",
+    "name": "D-110 Expansion Bank 3",
+    "filename": "Bank_3.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #3 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank4",
+    "name": "D-110 Expansion Bank 4",
+    "filename": "Bank_4.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #4 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank5",
+    "name": "D-110 Expansion Bank 5",
+    "filename": "Bank_5.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #5 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank6",
+    "name": "D-110 Expansion Bank 6",
+    "filename": "Bank_6.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #6 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank7",
+    "name": "D-110 Expansion Bank 7",
+    "filename": "Bank_7.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #7 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank8",
+    "name": "D-110 Expansion Bank 8",
+    "filename": "Bank_8.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #8 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank9",
+    "name": "D-110 Expansion Bank 9",
+    "filename": "Bank_9.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #9 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank10",
+    "name": "D-110 Expansion Bank 10",
+    "filename": "Bank_10.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión #10 (64 timbres LA32).",
+    "count": 64
+  },
+  {
+    "id": "d110_busbank1",
+    "name": "D-110 BusBank 1",
+    "filename": "BUSBANK1.SYX",
+    "author": "Community",
+    "description": "Banco doble BusBank #1 (128 timbres LA32).",
+    "count": 128
+  },
+  {
+    "id": "d110_busbank2",
+    "name": "D-110 BusBank 2",
+    "filename": "BUSBANK2.SYX",
+    "author": "Community",
+    "description": "Banco doble BusBank #2 (128 timbres LA32).",
+    "count": 128
+  },
+  {
+    "id": "d110_busbank3",
+    "name": "D-110 BusBank 3",
+    "filename": "BUSBANK3.SYX",
+    "author": "Community",
+    "description": "Banco doble BusBank #3 (128 timbres LA32).",
+    "count": 128
   }
 ]
