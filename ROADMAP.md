@@ -8,7 +8,7 @@
 
 ## Fase 1 — WebUI UnitKit v2, WASM, Tema y `ABDMCX0X`
 - [x] Registrar `ABDRD110` en `pnpm-workspace.yaml` y crear `WebUI/` (UnitKit v2, `SynthNavBar`, `UnifiedBankModal`, `MidiMonitorModal`, `FxRack`, `@abdsynths/midi-keyb`, `.abd-boot-splash`).
-- [x] Tema propio `d110` / `d110-light` en `ABDShared` (pendiente icono standalone y faceplate oficial `roland-d110.webp`).
+- [x] Tema propio `d110` / `d110-light` en `ABDShared`, icono standalone `Assets/icons/abdrd110.*` y faceplate oficial `roland-d110.webp`.
 - [x] Build WASM (`abdrd110_dsp.wasm` + `d110Worklet.js`), `build.bat`, `start.bat` y `Tests/suiteCompliance.test.js`.
 - [x] Integración dedicada en `ABDMCX0X` (`d110_synth`) con aislamiento Zero-Leakage de bancos respecto a `Structured Rompler` y `la50_synth`/`cm32_synth`.
 

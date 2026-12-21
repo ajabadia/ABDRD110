@@ -12,5 +12,4 @@
 - **Aislamiento Zero-Leakage:** `d110_synth` tiene su propia familia de presets y bancos en `ABDMCX0X` sin mezclarse con `Structured Rompler`, `la50_synth` ni `cm32_synth`.
 
 ## Pendientes opcionales
-- Añadir faceplate oficial `ABDShared/Assets/models/roland-d110.webp` e icono standalone `Assets/icons/abdrd110.*` en cuanto se aporten las imágenes base.
 - Auditoría `vst3 audit` + validación `pluginval` nivel 10.
