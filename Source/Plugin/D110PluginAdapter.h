@@ -2,6 +2,7 @@
 // D110PluginAdapter.h — PluginWrapper IPluginEngine adapter for ABDRD110 (Roland D-110 / D-10 / D-20).
 
 #include "DiagnosticProbe/DiagnosticSignalProbe.h"
+#include "DspCore/Dac32kStage.h"
 #include "PluginWrapper/IPluginEngine.h"
 #include "PluginWrapper/ParamGrouping.h"
 #include "PluginWrapper/PluginBridgeJson.h"
@@ -105,6 +106,8 @@ private:
     abd::synth::FlatParamStore<kParamCount> paramStore_ {};
     abd::plugin::ParamGroupRegistry groups_ {};
     abd::synth::DiagnosticSignalProbe probe_ {};
+    abd::dsp::Dac32kStage dac32k_ {};
+    bool dac32kEnabled_ { true };
     D110MidiRouter midiRouter_ {};
     abd::engines::EngineTransportContext liveTransport_ {};
     abd::plugin::SpscQueue<UiCommand, 256> uiCmdQueue_ {};

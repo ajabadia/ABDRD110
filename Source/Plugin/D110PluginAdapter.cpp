@@ -46,6 +46,8 @@ void Abdrd110PluginEngine::prepare(double sampleRate, int maxBlockSize) noexcept
     std::lock_guard<std::mutex> lk(engineMutex_);
     sampleRate_ = (sampleRate > 1000.0) ? sampleRate : 48000.0;
     standaloneEngine_.engine().prepare(sampleRate_, maxBlockSize);
+    dac32k_.prepare(sampleRate_, 32000.0, 14200.0);
+    dac32k_.setEnabled(dac32kEnabled_);
     probe_.setSampleRate(sampleRate_);
 }
 
@@ -53,6 +55,7 @@ void Abdrd110PluginEngine::reset() noexcept
 {
     std::lock_guard<std::mutex> lk(engineMutex_);
     standaloneEngine_.engine().reset();
+    dac32k_.reset();
     probe_.reset();
     midiRouter_.reset();
     liveTransport_.pitchBendSemitones = 0.0f;

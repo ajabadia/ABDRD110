@@ -124,6 +124,7 @@ bool Abdrd110PluginEngine::renderBlock(float* outL, float* outR, int numSamples)
     }
 
     bool active = eng.renderBlock(outL, right, numSamples);
+    dac32k_.processStereo(outL, right, numSamples);
     if (probe_.isEnabled())
     {
         for (int i = 0; i < numSamples; ++i)
