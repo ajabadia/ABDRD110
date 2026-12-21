@@ -45,6 +45,14 @@ export function createD110MenuActionHandler(ctx) {
       void openHardwareMidiModal({ contracts: [rolandD110Contract], locale: getLocale() });
       void hwDiscovery.scan();
     }
+    else if (action === 'sendBulkDump') {
+      bridge.sendD110TimbreDumpSysEx?.();
+      void openHardwareMidiModal({ contracts: [rolandD110Contract], locale: getLocale() });
+    }
+    else if (action === 'fetchBulkDump') {
+      hwDiscovery.requestTimbreDump?.();
+      void openHardwareMidiModal({ contracts: [rolandD110Contract], locale: getLocale() });
+    }
     else if (action === 'sendD110Dt1') { bridge.sendD110TimbreDumpSysEx?.(); tools.openSysExInspector(); }
     else if (action === 'requestD110Rq1') { hwDiscovery.requestTimbreDump?.(); tools.openSysExInspector(); }
     else if (action === 'diagnosticProbe') tools.openDiagnosticProbe();
