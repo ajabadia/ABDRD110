@@ -1,0 +1,58 @@
+[
+  {
+    "id": "d110_preset_a",
+    "name": "D-110 Preset ROM A",
+    "filename": "D110_Preset_A.syx",
+    "author": "Roland D-110 v1.10",
+    "description": "64 timbres ROM Preset Bank A (A11–A88).",
+    "count": 64
+  },
+  {
+    "id": "d110_preset_b",
+    "name": "D-110 Preset ROM B",
+    "filename": "D110_Preset_B.syx",
+    "author": "Roland D-110 v1.10",
+    "description": "64 timbres ROM Preset Bank B (B11–B88).",
+    "count": 64
+  },
+  {
+    "id": "d110_internal",
+    "name": "D-110 Factory Internal",
+    "filename": "D110_Internal.syx",
+    "author": "Roland D-110 v1.10",
+    "description": "64 timbres internos de fábrica (i11–i88).",
+    "count": 64
+  },
+  {
+    "id": "d10_bocb",
+    "name": "D-10/110 Best of Christian Baum",
+    "filename": "BOCB-D10.SYX",
+    "author": "Christian Baum",
+    "description": "Selección clásica de 64 timbres D-10/D-110.",
+    "count": 64
+  },
+  {
+    "id": "d10_boi",
+    "name": "D-10/110 Best of Internet",
+    "filename": "Boi-d10.syx",
+    "author": "Community",
+    "description": "Colección histórica Best of Internet (64 timbres).",
+    "count": 64
+  },
+  {
+    "id": "d110_bank1",
+    "name": "D-110 Expansion Bank 1",
+    "filename": "Bank_1.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión de 64 timbres LA32.",
+    "count": 64
+  },
+  {
+    "id": "d110_bank2",
+    "name": "D-110 Expansion Bank 2",
+    "filename": "Bank_2.syx",
+    "author": "Roland / User",
+    "description": "Banco de expansión de 64 timbres LA32.",
+    "count": 64
+  }
+]
