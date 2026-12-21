@@ -1,7 +1,7 @@
 import { openHardwareMidiModal, openWorkspaceBackupModal } from '@abdsynths/shared/components/BankManager/index.js';
 import { createWorkspaceStorageDriver } from '@abdsynths/shared/utils/BanksStorage/index.js';
 import { applyWorkspaceBackup, createWorkspaceBackup, inspectBackupRestorePlan } from '@abdsynths/bank-manager-workspace';
-import rolandD110Contract from '@abdsynths/shared/contracts/roland_mt32.json';
+import rolandD110Contract from '@abdsynths/shared/contracts/roland_d110.json';
 import { triggerD50SyxDownload } from '@abdsynths/shared/components/synth-engines';
 import { D110_CATALOG, D110_SCOPE_MODELS } from './d110BankData.js';
 import { randomizeD110Patch } from './d110Randomize.js';

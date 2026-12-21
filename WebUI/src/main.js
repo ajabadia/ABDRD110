@@ -4,7 +4,7 @@ import './styles/d110-standalone.css';
 
 import { createNoticeService, createStandaloneSynthShell, createThemeManager, getThemeFamily } from '@abdsynths/shared/components';
 import { openHardwareMidiModal } from '@abdsynths/shared/components/BankManager/index.js';
-import rolandD110Contract from '@abdsynths/shared/contracts/roland_mt32.json';
+import rolandD110Contract from '@abdsynths/shared/contracts/roland_d110.json';
 import { createWorkspaceStorageDriver } from '@abdsynths/shared/utils/BanksStorage/index.js';
 import { createLa50EnginePanel } from '@abdsynths/shared/components/synth-engines';
 import { createDisplayStateBus } from '@abdsynths/shared/components/unit-kit';
@@ -41,7 +41,7 @@ export async function mountStandaloneD110(rootEl, options = {}) {
 
   const displayBus = createDisplayStateBus({ idleTitle: bridge.getPresetName?.() || 'AcouPiano1' });
   const compareCtrl = createD110CompareController(bridge, displayBus);
-  let panel = null; let shell = null; let kbd = null; let topLcd = null; let compareBtn = null;
+  let panel = null; let shell = null; let kbd = null; let topLcd = null; let compareBtn = null; let hardwareReady = false;
   const blockDrawer = createD110BlockDrawer(bridge, () => locale, () => panel?.syncFromBridge());
   const toolsModals = createD110ToolsController(bridge, () => locale);
   const fxRack = createD110FxRackController(bridge, () => locale);
@@ -58,7 +58,7 @@ export async function mountStandaloneD110(rootEl, options = {}) {
     onInitAudio: () => { void bridge.initAudio(); }, onOpenAudioMidi: () => { void settings.open(); },
     onRouteMode: (mode) => { bridge.setRouteMode(mode); hud.setRouteMode(mode); },
     onScanHardware: () => {
-      void openHardwareMidiModal({ contracts: [rolandD110Contract], locale, onStatusChange: (st) => { hud.setHardwareStatus({ connected: Boolean(st?.connected), portName: st?.deviceName || '' }); shell?.navBar?.setMenus?.(buildD110NavMenus({ bulkEnabled: Boolean(st?.connected) })); } });
+      void openHardwareMidiModal({ contracts: [rolandD110Contract], locale, onStatusChange: (st) => { hardwareReady = Boolean(st?.connected); hud.setHardwareStatus({ connected: hardwareReady, portName: st?.deviceName || '' }); shell?.navBar?.setMenus?.(buildD110NavMenus({ bulkEnabled: hardwareReady })); } });
       void hwDiscovery.scan();
     },
     onToggleTheme: () => applyThemeFamilyAndPolarity(activeFamily, polarity === 'dark' ? 'light' : 'dark'),
@@ -82,8 +82,9 @@ export async function mountStandaloneD110(rootEl, options = {}) {
   function setLocaleAll(nextLoc) {
     locale = initI18n(nextLoc);
     hud.setLocale(locale); panel?.setLocale(locale); topLcd?.setLocale(locale); blockDrawer.setLocale(locale); kbd?.setLocale?.(locale); toolsModals.setLocale?.(locale); fxRack.setLocale?.(locale);
+    if (compareBtn) compareBtn.textContent = t('navbar.compare');
     if (shell?.navBar) {
-      shell.navBar.setLocale(locale); shell.navBar.setMenus(buildD110NavMenus());
+      shell.navBar.setLocale(locale); shell.navBar.setMenus(buildD110NavMenus({ bulkEnabled: hardwareReady }));
       shell.navBar.setActiveValues?.({ ...(shell.navBar.options.activeValues || {}), setThemeFamily: activeFamily, switchLocale: locale });
     }
   }
@@ -120,7 +121,7 @@ export async function mountStandaloneD110(rootEl, options = {}) {
   });
   compareBtn = document.createElement('button');
   compareBtn.type = 'button'; compareBtn.className = 'abd-engine-btn'; compareBtn.dataset.el = 'compare-btn';
-  compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = 'Compare';
+  compareBtn.setAttribute('aria-pressed', 'false'); compareBtn.textContent = t('navbar.compare');
   compareBtn.addEventListener('click', () => compareCtrl.toggle(compareBtn));
   topLcd?.mountTelemetry({ gateEl: panel?.gatePill?.pillEl, compareBtn });
   const te = panel?.el?.querySelector('[role="tablist"]');
@@ -131,7 +132,7 @@ export async function mountStandaloneD110(rootEl, options = {}) {
   fxRack.mount(fxHost);
   const unsubFx = bridge.onStateChange?.(() => fxRack.sync());
   kbd = mountStandaloneKeyboard(shell.keyboardEl, bridge, { locale, onNoteInput: (n, on) => toolsModals.handleKeyboardNote?.(n, on) });
-  const cleanupSubscriptions = bindD110StandaloneSubscriptions({ bridge, hud, topLcd, getPanel: () => panel, blockDrawer, hwDiscovery, onHardwareChange: (ok) => shell?.navBar?.setMenus?.(buildD110NavMenus({ bulkEnabled: ok })) });
+  const cleanupSubscriptions = bindD110StandaloneSubscriptions({ bridge, hud, topLcd, getPanel: () => panel, blockDrawer, hwDiscovery, onHardwareChange: (ok) => { hardwareReady = Boolean(ok); shell?.navBar?.setMenus?.(buildD110NavMenus({ bulkEnabled: hardwareReady })); } });
   shell.registerCleanup(() => {
     unsubFx?.(); cleanupDrop(); cleanupSubscriptions(); topLcd?.destroy?.(); notices.destroy(); blockDrawer.destroy(); toolsModals.destroy(); fxRack.destroy(); tools.destroy();
     hwDiscovery.destroy(); patchHistory?.destroy(); settings.destroy(); panel?.destroy?.(); kbd?.destroy?.(); hud.destroy(); themeMgr.destroy(); displayBus.destroy();

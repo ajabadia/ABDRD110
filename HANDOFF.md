@@ -1,7 +1,7 @@
 # HANDOFF — ABDRD110 (2026-12-21)
 
 ## Estado actual
-- **Versión:** `0.1.0` — listo para primer commit y push en `https://github.com/ajabadia/ABDRD110.git`.
+- **Versión:** `0.1.1` — auditoría cerrada (`applyPendingProgramChangeLocked()` en `renderBlock()`, RT lock-free `uiCmdQueue_`, `roland_d110.json`, `Compare A/B` i18n, portada `_covers/Roland_D110_V110.webp`). Publicado en `https://github.com/ajabadia/ABDRD110.git`.
 - **Nativo (`build-dry/Release/`):** `ABDRD110.exe` (`9.83 MB` con `.abd-boot-splash`), `ABDRD110.vst3`, `ABDRD110.clap`, `ABDRD110.dll`, `ABDRD110_DrySmoke.exe` (**18/18 PASS**).
 - **WASM (`WebUI/src/wasm/` & `WebUI/dist/wasm/`):** `abdrd110_dsp.wasm` + `d110Worklet.js` operativos en navegador (`localhost:5361`).
 - **Tests:** `Tests/suiteCompliance.test.js` **8/8 PASS**; `ABDShared` theme & LA50 suite **39/39 PASS**; `ABDMCX0X` con `d110_synth` (índice 23) + bancos `/banks/d110/`.
