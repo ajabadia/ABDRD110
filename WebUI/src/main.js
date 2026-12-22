@@ -65,7 +65,7 @@ export async function mountStandaloneD110(rootEl, options = {}) {
     onToggleLocale: () => setLocaleAll(locale === 'es' ? 'en' : 'es'),
   });
   patchHistory = createD110PatchHistory(bridge, {
-    onRestored: () => { panel?.syncFromBridge(); topLcd?.sync(); blockDrawer.sync(); },
+    onRestored: () => { panel?.syncFromBridge(); topLcd?.sync(); toolsModals.startMidiLearn?.(); blockDrawer.sync(); },
     onStatus: (st) => hud.setHistoryStatus(st),
   });
 
@@ -116,7 +116,7 @@ export async function mountStandaloneD110(rootEl, options = {}) {
   const cleanupDrop = attachD110FileDrop(shell.bodyEl, bridge, notices);
   panel = createLa50EnginePanel(shell.bodyEl, bridge, {
     engineTypeId: 'd110_synth', unitId: D110_STANDALONE_UNIT_ID, brand: BRAND, locale,
-    showHeaderBar: false, showPresetsTab: false, externalTelemetry: true, displayBus,
+    showHeaderBar: false, showTabBar: false, externalTelemetry: true, displayBus,
     onOpenDrawer: (spec, api, inst) => blockDrawer.openBlock(spec, api, inst),
   });
   compareBtn = document.createElement('button');

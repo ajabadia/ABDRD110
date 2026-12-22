@@ -50,6 +50,8 @@ public:
     [[nodiscard]] const char* getEngineTypeId() const noexcept override { return "d110_synth"; }
     [[nodiscard]] const char* getEngineDisplayName() const noexcept override { return "ABDRD110"; }
     [[nodiscard]] bool supportsDrumMode() const noexcept override { return true; }
+    [[nodiscard]] abd::engines::EngineDescriptor getDescriptor() const noexcept override
+    { return { "d110_synth", "ABDRD110 (Roland D-110 / D-10 / D-20)", true, true, 16 }; }
 
     [[nodiscard]] const abd::engines::EngineControlInputDescriptor* getControlInputDescriptors(std::size_t& outCount) const noexcept override;
     void setControlInputs(const float* valuesByDestId, std::size_t arraySize) noexcept override;

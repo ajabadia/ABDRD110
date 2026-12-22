@@ -30,9 +30,11 @@ if errorlevel 1 goto :ERROR
 
 echo [3/3] Copiando artefactos a WebUI/src/wasm/ y WebUI/dist/wasm/...
 if not exist ..\WebUI\src\wasm mkdir ..\WebUI\src\wasm
-copy /Y build_wasm\abdrd110_dsp.* ..\WebUI\src\wasm\ >nul
+copy /Y build_wasm\abdrd110_dsp.wasm ..\WebUI\src\wasm\ >nul
+if exist ..\WebUI\src\wasm\abdrd110_dsp.js del /Q ..\WebUI\src\wasm\abdrd110_dsp.js
 if not exist ..\WebUI\dist\wasm mkdir ..\WebUI\dist\wasm
-copy /Y build_wasm\abdrd110_dsp.* ..\WebUI\dist\wasm\ >nul
+copy /Y build_wasm\abdrd110_dsp.wasm ..\WebUI\dist\wasm\ >nul
+if exist ..\WebUI\dist\wasm\abdrd110_dsp.js del /Q ..\WebUI\dist\wasm\abdrd110_dsp.js
 
 echo =======================================================
 echo  Compilacion WebAssembly ABDRD110 finalizada!

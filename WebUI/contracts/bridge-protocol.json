@@ -1,0 +1,32 @@
+{
+  "schema": "abd.bridgeProtocol.v1",
+  "protocolVersion": "2.0.0",
+  "engineId": "d110_synth",
+  "pluginId": "com.abdsynths.abdrd110",
+  "rpcMethods": [
+    "allNotesOff",
+    "bootstrapWorkspace",
+    "getBankStatus",
+    "getEngineStateJson",
+    "getFactoryPresets",
+    "getParamByKey",
+    "getParamGroups",
+    "getStateJson",
+    "getSynthState",
+    "getTelemetryJson",
+    "loadFactoryPreset",
+    "loadSysexHex",
+    "loadTimbreHex",
+    "mountBankFromFile",
+    "noteOff",
+    "noteOn",
+    "setAftertouch",
+    "setEngineParamByKey",
+    "setEngineStateJson",
+    "setModWheel",
+    "setParamByKey",
+    "setPitchBend",
+    "setStateJson",
+    "setSustainPedal"
+  ]
+}

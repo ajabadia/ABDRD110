@@ -64,6 +64,15 @@ int main()
     float cut = 0.0f;
     check(plugin.getParamByKey("u_p1_tvfCutoff", cut) && cut > 49.0f && cut < 52.0f, "CC 74 updates u_p1_tvfCutoff aseptically");
 
+    // Brand-neutral registry IDs must reach the LA32 codec fields (mt32* byte names) both ways.
+    float pd = 0.0f, lr = 0.0f, ld = 0.0f;
+    check(plugin.setParamByKey("u_p1_penvDepth", 7.0f) && plugin.getParamByKey("u.p1.mt32PenvDepth", pd) && std::abs(pd - 7.0f) < 0.1f, "u_p1_penvDepth -> u.p1.mt32PenvDepth");
+    check(plugin.setParamByKey("l_p2_lfoRate", 33.0f) && plugin.getParamByKey("l.p2.mt32LfoRate", lr) && std::abs(lr - 33.0f) < 0.1f, "l_p2_lfoRate -> l.p2.mt32LfoRate");
+    check(plugin.setParamByKey("u.p2.mt32LfoDepth", 21.0f) && plugin.getParamByKey("u_p2_lfoDepth", ld) && std::abs(ld - 21.0f) < 0.1f, "u.p2.mt32LfoDepth <- u_p2_lfoDepth (UI key path)");
+    float vm = 0.0f, tk = 0.0f;
+    check(plugin.setParamByKey("u_pitchEnv_veloMode", 2.0f) && plugin.getParamByKey("u.pitchEnv.veloMode", vm) && std::abs(vm - 2.0f) < 0.1f, "u_pitchEnv_veloMode reaches tone pitchEnv.veloMode");
+    check(plugin.setParamByKey("l_pitchEnv_timeKf", 3.0f) && plugin.getParamByKey("l.pitchEnv.timeKf", tk) && std::abs(tk - 3.0f) < 0.1f, "l_pitchEnv_timeKf reaches tone pitchEnv.timeKf");
+
     auto measureZcHz = [&](bool bendUp) {
         plugin.allNotesOff(); plugin.reset(); plugin.loadFactoryPreset(0);
         (void)plugin.setParamByKey("reverbBalance", 0.0f);

@@ -1,6 +1,7 @@
 {
   "name": "abdrd110",
   "version": "0.1.0",
+  "private": true,
   "description": "ABDRD110 — Roland D-110 / D-10 / D-20 / LAPC-I Linear Arithmetic Synthesizer (ABDShared::LinearArithmetic)",
   "type": "module",
   "scripts": {
