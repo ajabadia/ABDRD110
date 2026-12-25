@@ -1,16 +1,19 @@
 #pragma once
-// D110PluginAdapter.h — PluginWrapper IPluginEngine adapter for ABDRD110 (Roland D-110 / D-10 / D-20).
+// D110PluginAdapter.h — Lock-free dual-engine PluginWrapper adapter for ABDRD110 (Roland D-110 / D-10 / D-20).
 
 #include "DiagnosticProbe/DiagnosticSignalProbe.h"
 #include "DspCore/Dac32kStage.h"
+#include "PluginWrapper/AudioPatchMailbox.h"
 #include "PluginWrapper/IPluginEngine.h"
 #include "PluginWrapper/ParamGrouping.h"
 #include "PluginWrapper/PluginBridgeJson.h"
 #include "PluginWrapper/PluginEngineBase.h"
 #include "PluginWrapper/SpscQueue.h"
+#include "PluginWrapper/StandaloneSynthCommands.h"
 #include "SynthCore/FlatParamStore.h"
 #include "SynthEngines/LinearArithmetic/La50SoundEngine.h"
 #include "SynthEngines/StructuredRompler/RomplerBankIndex.h"
+#include "SynthEngines/StructuredRompler/RomplerWavePool.h"
 #include "../Generated/ParameterRegistry.gen.h"
 #include "D110MidiRouter.h"
 
@@ -26,14 +29,18 @@
 namespace abd::d110::plugin
 {
 
-struct UiCommand
+struct D110PatchSnapshot
 {
-    int type { 0 }; // 0=noteOn, 1=noteOff, 2=allNotesOff, 3=pitchBend, 4=modWheel, 5=sustain, 6=aftertouch
-    float value { 0.0f };
-    bool down { false };
-    int note { 60 };
+    abd::engines::la50::La50Patch patch {};
+    std::array<char, 64> presetName {};
 };
-static_assert(std::is_trivially_copyable_v<UiCommand>, "UiCommand must be trivially copyable");
+
+struct D110MidiChunk
+{
+    std::uint8_t bytes[320] {};
+    std::uint16_t size { 0u };
+};
+static_assert(std::is_trivially_copyable_v<D110MidiChunk>, "D110MidiChunk must be trivially copyable");
 
 class Abdrd110PluginEngine final : public abd::plugin::PluginEngineBase
 {
@@ -76,6 +83,7 @@ public:
     void handleRawMidi(const std::uint8_t* data, std::size_t size) noexcept override;
 
     [[nodiscard]] bool renderBlock(float* outL, float* outR, int numSamples) noexcept override;
+    void processBlockBypassed(float* outL, float* outR, int numSamples) noexcept;
     [[nodiscard]] std::size_t getParamCount() const noexcept override;
     [[nodiscard]] const abd::plugin::ParamDescriptor* getParamDescriptors() const noexcept override;
     [[nodiscard]] float getParamByIndex(std::uint32_t index) const noexcept override;
@@ -94,33 +102,52 @@ public:
     [[nodiscard]] bool isBankMounted() const noexcept { return bankMounted_.load(std::memory_order_relaxed); }
     [[nodiscard]] std::size_t mountedWaveCount() const noexcept { return mountedWaveCount_.load(std::memory_order_relaxed); }
 
-    void syncStoreFromEngine() noexcept;
+    void syncStoreFromEngine() const noexcept;
     bool setEngineParamByKey(std::string_view key, float value) noexcept;
 
 private:
-    void applyPendingProgramChangeLocked() noexcept;
-    bool loadFactoryPresetLocked(int index) noexcept;
+    bool loadFactoryPresetLocked(int index) const noexcept;
+    void publishSnapshotLocked() noexcept;
+    void drainControlMidiMirrorLocked() const noexcept;
+    void drainAudioQueues() noexcept;
+    void processMidiChunkAudio(const D110MidiChunk& chunk) noexcept;
 
-    double sampleRate_ { 48000.0 };
-    mutable abd::engines::StandaloneLa50SoundEngine standaloneEngine_ {};
+    mutable std::mutex controlMutex_;
+    mutable abd::engines::La50SoundEngine controlEngine_ {};
     abd::rompler::RomplerBankIndex bankIndex_ {};
-    std::array<abd::plugin::ParamDescriptor, kParamCount> descriptors_ {};
-    abd::synth::FlatParamStore<kParamCount> paramStore_ {};
-    abd::plugin::ParamGroupRegistry groups_ {};
-    abd::synth::DiagnosticSignalProbe probe_ {};
+    mutable abd::synth::FlatParamStore<kParamCount> paramStore_ {};
+    mutable D110MidiRouter controlMidiRouter_ {};
+    mutable abd::engines::EngineTransportContext controlTransport_ {};
+    mutable std::array<char, 64> currentPresetName_ {};
+
+    abd::plugin::AudioPatchMailbox<D110PatchSnapshot> patchMailbox_ {};
+    abd::plugin::LockFreeBankSlot<abd::rompler::RomplerWavePool> bankSlot_ {};
+    abd::plugin::SpscQueue<abd::plugin::SynthUiCommand, 256> uiQueue_ {};
+    abd::plugin::SpscQueue<D110MidiChunk, 32> audioMidiQueue_ {};
+    mutable abd::plugin::SpscQueue<D110MidiChunk, 32> controlMidiMirrorQueue_ {};
+    std::array<std::atomic<float>, abd::engines::La50SoundEngine::kNumControlInputs> controlInputAtomics_ {};
+    std::atomic<bool> controlInputsDirty_ { false };
+    std::atomic<double> transportBpmAtomic_ { 120.0 };
+    std::atomic<float> transportMasterTuneAtomic_ { 0.0f };
+    std::atomic<float> bendRangeAtomic_ { 2.0f };
+
+    abd::rompler::RomplerWavePool audioFallbackWavePool_ {};
+    abd::engines::La50SoundEngine audioEngine_ {};
     abd::dsp::Dac32kStage dac32k_ {};
-    bool dac32kEnabled_ { true };
-    D110MidiRouter midiRouter_ {};
-    abd::engines::EngineTransportContext liveTransport_ {};
-    abd::plugin::SpscQueue<UiCommand, 256> uiCmdQueue_ {};
-    mutable std::mutex engineMutex_;
-    std::array<float, kScopeSize> scopeRing_ {};
-    std::size_t scopeWritePos_ { 0u };
+    D110MidiRouter audioMidiRouter_ {};
+    abd::engines::EngineTransportContext audioTransport_ {};
+    abd::synth::DiagnosticSignalProbe probe_ {};
+
+    std::array<abd::plugin::ParamDescriptor, kParamCount> descriptors_ {};
+    abd::plugin::ParamGroupRegistry groups_ {};
+    double sampleRate_ { 48000.0 };
+    std::array<std::atomic<float>, kScopeSize> scopeRing_ {};
+    std::atomic<std::size_t> scopeWritePos_ { 0u };
     std::atomic<float> peakL_ { 0.0f }, peakR_ { 0.0f };
-    std::atomic<int> activeVoices_ { 0 }, currentPresetIndex_ { 0 }, pendingProgramChange_ { -1 };
+    std::atomic<int> activeVoices_ { 0 };
+    mutable std::atomic<int> currentPresetIndex_ { 0 };
     std::atomic<bool> bankMounted_ { false };
     std::atomic<std::size_t> mountedWaveCount_ { 0u };
-    std::array<char, 64> currentPresetName_ {};
 };
 
 } // namespace abd::d110::plugin

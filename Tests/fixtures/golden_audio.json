@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "engineId": "d110_synth",
+  "rmsL": 0.06083636,
+  "rmsR": 0.05803410,
+  "peakL": 0.31868339,
+  "peakR": 0.31868339,
+  "dcL": 0.00010952,
+  "dcR": 0.00010980,
+  "lowBandRms": 0.03672478,
+  "midBandRms": 0.04038511,
+  "highBandRms": 0.00877772,
+  "zeroCrossRate": 0.02161111,
+  "nanInfCount": 0
+}

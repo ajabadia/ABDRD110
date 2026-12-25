@@ -1,0 +1,8 @@
+{
+  "schema": "abd.wasmBuildMeta.v1",
+  "productId": "abdrd110",
+  "wasmFile": "WebUI/src/wasm/abdrd110_dsp.wasm",
+  "wasmSha256": "b171d181e74ee20f30930709157af8f92434380815916b78a8e0d46266dd39db",
+  "dspSourcesSha256": "21823862dbdda0d56b5d842ed917e0bf16f65e9bf19c273f80c56bbf0e48adae",
+  "sharedCommit": "49ac04b1"
+}

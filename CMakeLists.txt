@@ -25,8 +25,8 @@ set(ABDSHARED_BUILD_PLUGINWRAPPER OFF CACHE BOOL "" FORCE)
 add_subdirectory("${ABDSHARED_CODE_DIR}" "${CMAKE_BINARY_DIR}/ABDShared_build")
 include("${CMAKE_CURRENT_LIST_DIR}/DspSources.cmake")
 
-set(ABDRD110_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/Roland_D110_V110.abdbank"
-    CACHE FILEPATH "Local Roland_D110_V110.abdbank fixture for C++ tests; bank checks skip when missing")
+set(ABDRD110_TEST_BANK_PATH "${CMAKE_CURRENT_LIST_DIR}/../WORKING FOLDER/ABDSynths/ABDRD110/Banks/Factory/Roland_D110_V110.abdbank"
+    CACHE FILEPATH "Factory Roland_D110_V110.abdbank fixture for C++ tests; bank checks skip when missing")
 get_filename_component(ABDRD110_TEST_BANK_PATH_ABS "${ABDRD110_TEST_BANK_PATH}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 file(TO_CMAKE_PATH "${ABDRD110_TEST_BANK_PATH_ABS}" ABDRD110_TEST_BANK_PATH_CMAKE)
 
